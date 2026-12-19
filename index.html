@@ -885,7 +885,7 @@ function confirmBooking(){const s=AC.slots(W.services,W.staff,W.date).find(x=>x.
   const made=AC.book({name:W.name.trim(),phone:W.phone,services:W.services,parts:s.parts,date:W.date,pensioner:W.pensioner,notes:[W.other&&'Also: '+W.other,W.notes].filter(Boolean).join(' · '),consult:consultOut(),source:'online'});
   const b=made[0];renderLive();
   $('#wzT').textContent='You’re booked in';$('#wzP').style.width='100%';
-  $('#wzB').innerHTML=`<p class="eyebrow">Your reference</p><div class="done-ref">${b.ref}</div><p>${esc(AC.first(b.name))}, we’ll see you ${dayWord(b.date)} at <b>${AC.fmt(b.start)}</b> with ${AC.staff(b.staff).first}. A WhatsApp reminder comes the day before.</p>
+  $('#wzB').innerHTML=`<p class="eyebrow">Your reference</p><div class="done-ref">${b.ref}</div><p>${esc(AC.first(b.name))}, we’ll see you ${dayWord(b.date)} at <b>${AC.fmt(b.start)}</b> with ${AC.staff(b.staff).first}. ${b.date===AC.clock().date?'If your stylist runs late, we’ll WhatsApp you before you leave.':'A WhatsApp reminder comes the day before.'}</p>
     <div class="clist" style="margin-top:1rem"><a href="${AC.ics(b)}" download="allycats-${b.ref}.ics">Add to my calendar</a><a href="#wait" data-close id="goTrack">Check my live time</a></div>
     <p class="note">Sample: this booking now shows on the <a href="dashboard.html" target="_blank" style="text-decoration:underline">staff desk</a>, on this same phone or computer.</p>`;
   $('#goTrack').onclick=()=>{$('#trackIn').value=b.ref;trackRender(b.ref)};
