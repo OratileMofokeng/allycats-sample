@@ -14,7 +14,8 @@
     email: 'info@allycatshairstudio.co.za',
     address: '31 Mahogany Street, Noordwyk, Midrand 1687',
     maps: 'https://www.google.com/maps/search/?api=1&query=AllyCats+Hair+Studio+31+Mahogany+Street+Noordwyk+Midrand',
-    reviews: 'https://www.google.com/maps/search/?api=1&query=AllyCats+Hair+Studio+Midrand',
+    // Opens the Google reviews panel for their exact listing (CID 0x6928b6a868b5966b)
+    reviews: 'https://www.google.com/search?q=Allycats+Hair+Studio+midrand+reviews&ludocid=7577507207478351467#lrd=0x1e956f1e9396854f:0x6928b6a868b5966b,1',
     insta: 'https://www.instagram.com/allycats_hair_studio/',
     tiktok: 'https://www.tiktok.com/@allycats.hair.stu',
   };
