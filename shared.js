@@ -110,7 +110,9 @@
 
   /* ---------- state ---------- */
   AC.load = function () {
-    try { const s = JSON.parse(LS.getItem(KEY)); if (s && s.seedDate === AC.ds(new Date())) return (AC.S = s); } catch (e) {}
+    // Reseed when the day changes, or when the clock flips between real salon hours and the simulated morning,
+    // so in-chair times always match the clock the demo is showing.
+    try { const s = JSON.parse(LS.getItem(KEY)); if (s && s.seedDate === AC.ds(new Date()) && s.seedSim === rawClock({ sim: null }).sim) return (AC.S = s); } catch (e) {}
     AC.S = seed(); AC.save(); return AC.S;
   };
   AC.save = () => { try { LS.setItem(KEY, JSON.stringify(AC.S)); } catch (e) { console.warn('Storage full', e); } };
@@ -122,6 +124,7 @@
   function seed() {
     const S = { seedDate: AC.ds(new Date()), bookings: [], requests: [], log: [], outbox: [], nextRef: 1201, auto: true, sim: null };
     const c = rawClock(S), today = c.date, now = c.min, r = rng(19 + new Date().getDate());
+    S.seedSim = c.sim;
     const people = ['Lerato Mokoena', 'Thandi Nkosi', 'Michelle van der Merwe', 'Zanele Dube', 'Priya Naidoo', 'Annette Botha',
       'Nomsa Khumalo', 'Karabo Sithole', 'Elize Pretorius', 'Refilwe Mahlangu', 'Sibusiso Ndlovu', 'Ruth Jacobs', 'Joyce Mabena',
       'Chantel Fourie', 'Busi Zulu', 'Tanya Pillay', 'Palesa Molefe', 'Marlene Smit', 'Kgomotso Seleka', 'Ayanda Mthembu',
