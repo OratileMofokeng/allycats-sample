@@ -603,7 +603,8 @@ footer{position:relative;z-index:2;padding:5rem 0 6rem;border-top:1px solid var(
           <a id="mapLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>31 Mahogany Street, Noordwyk, Midrand 1687</span></a>
           <button data-phone><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>082 997 0033</span></button>
           <a id="mailLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@allycatshairstudio.co.za</span></a>
-          <a id="igLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span>Instagram · TikTok</span></a>
+          <a id="igLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span>Instagram</span></a>
+          <a id="ttLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg><span>TikTok</span></a>
         </div>
         <button class="btn btn-red" data-book style="margin-top:1.2rem;width:100%;justify-content:center">Book your chair</button>
       </div>
@@ -647,7 +648,7 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 
 /* ---------- static links ---------- */
 $$('[data-reviews]').forEach(a=>a.href=SALON.reviews);
-$('#mapLink').href=SALON.maps;$('#igLink').href=SALON.insta;
+$('#mapLink').href=SALON.maps;$('#igLink').href=SALON.insta;$('#ttLink').href=SALON.tiktok;
 const mail=touch?`mailto:${SALON.email}`:`https://mail.google.com/mail/?view=cm&to=${SALON.email}&su=${encodeURIComponent('Booking enquiry')}`;
 $('#mailLink').href=mail;$('#dialMail').href=mail;if(!touch){$('#mailLink').target='_blank';$('#dialMail').target='_blank'}
 $('#dialWa').href=AC.wa(SALON.phone,"Hi AllyCats, I'd like to make a booking please.");
