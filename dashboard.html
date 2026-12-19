@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllyCats · Studio desk (sample)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="vendor/fonts.css">
+<script src="shared.js"></script>
+<style>
+:root{--bg:#F3EEE8;--panel:#FFFDFA;--sub:#F7F2EC;--ink:#251915;--muted:#7A6A62;--line:rgba(37,25,21,.1);--red:#8E1B1F;--honey:#C98A3A;--green:#2E8A57;--amber:#B9741C;--blue:#2F6C8F;--serif:"Nunito",ui-rounded,"Figtree",system-ui,sans-serif;--sans:"Figtree",system-ui,sans-serif;--shadow:0 12px 30px -18px rgba(50,25,15,.35)}
+[data-theme=dark]{--bg:#141010;--panel:#1E1817;--sub:#251E1C;--ink:#F1E7DD;--muted:#AA9a90;--line:rgba(241,231,221,.1);--red:#E0665D;--honey:#E2AE63;--green:#5BC38A;--amber:#E7A24A;--blue:#6FB3DA;--shadow:0 12px 30px -18px rgba(0,0,0,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--honey);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;padding:.8rem 1.4rem;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font:900 1.4rem/1 var(--serif);color:var(--red);letter-spacing:-.03em}
+.brand small{font:600 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:.5rem;font-style:normal}
+.tabs{display:flex;gap:.25rem;background:var(--sub);padding:.25rem;border-radius:999px;border:1px solid var(--line)}
+.tabs button{padding:.45rem .95rem;border-radius:999px;font-weight:600;font-size:.88rem;color:var(--muted);position:relative}
+.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:.7rem;margin-left:.35rem;padding:0 5px}
+.spacer{flex:1}
+.clock{font:500 1.15rem var(--serif);display:flex;align-items:center;gap:.5rem}
+.clock small{font:600 .68rem var(--sans);padding:.2rem .5rem;border-radius:999px;background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+.sw{display:inline-flex;align-items:center;gap:.55rem;font-size:.85rem;cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw i{width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;transition:.25s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:.25s}
+.sw input:checked+i{background:var(--green)}.sw input:checked+i::after{translate:16px 0}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel)}
+.ib svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem .95rem;border-radius:10px;font-weight:600;font-size:.86rem;border:1px solid var(--line);background:var(--panel);transition:.2s;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+[data-theme=dark] .btn.red{color:#1A1210}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.wa{background:#25D366;border-color:#25D366;color:#063a1b}
+.btn.sm{padding:.35rem .6rem;font-size:.8rem;border-radius:8px}
+.btn.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+main{padding:1.4rem;max-width:1500px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-bottom:1.2rem}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem}
+.kpi b{font:400 1.8rem/1.1 var(--serif);display:block}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:1.2rem;align-items:start}
+.floor{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+.st-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
+.mono{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:italic 500 1rem var(--serif);background:color-mix(in srgb,var(--red) 14%,var(--sub));color:var(--red);flex:none}
+.st-head b{display:block}.st-head small{color:var(--muted);font-size:.8rem}
+.tag{font-size:.74rem;font-weight:700;padding:.25rem .55rem;border-radius:999px;margin-left:auto;white-space:nowrap}
+.tag.free{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.tag.busy{background:color-mix(in srgb,var(--honey) 20%,transparent);color:var(--amber)}
+.tag.over{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.chair{background:var(--sub);border-radius:14px;padding:.85rem .9rem}
+.chair .who{display:flex;justify-content:space-between;gap:.5rem;align-items:start}
+.chair .who b{font-size:1rem}
+.chair .svc{font-size:.82rem;color:var(--muted)}
+.left{font:400 2.1rem/1 var(--serif);margin:.6rem 0 .2rem;display:flex;align-items:baseline;gap:.4rem}
+.left small{font:500 .8rem var(--sans);color:var(--muted)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:.4rem 0 .7rem}
+.bar i{display:block;height:100%;background:var(--honey);border-radius:6px;transition:width .5s}
+.bar.over i{background:var(--red)}
+.est{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.est span{font-size:.78rem;color:var(--muted);margin-right:.2rem}
+.est button{padding:.3rem .55rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:.8rem;font-weight:600}
+.est button:hover{border-color:var(--ink)}
+.next{margin-top:.8rem;border:1px dashed var(--line);border-radius:14px;padding:.8rem .9rem}
+.next .lbl{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.next .row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.3rem 0}
+.delay{font-size:.78rem;font-weight:700;padding:.2rem .5rem;border-radius:999px}
+.delay.ok{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.delay.late{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}
+.msgline{font-size:.8rem;color:var(--muted);margin:.3rem 0 .6rem}
+.msgline.due{color:var(--red);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:.4rem}
+.later{font-size:.8rem;color:var(--muted);margin-top:.6rem;display:grid;gap:.2rem}
+.sw8{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:.3rem;border:1px solid var(--line)}
+.side{display:grid;gap:1rem;position:sticky;top:80px}
+.phone{border-radius:28px;border:7px solid #1b1412;background:#EFE6DA;overflow:hidden}
+.phone .pb{background:#2E5E4E;color:#fff;padding:.6rem .9rem;font-size:.82rem}
+.phone .chat{padding:.8rem .7rem;display:flex;flex-direction:column;gap:.45rem;max-height:300px;overflow:auto}
+.bub{background:#fff;color:#1d1512;border-radius:12px 12px 12px 3px;padding:.5rem .65rem;font-size:.8rem;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub small{display:block;text-align:right;color:#8a7f76;font-size:.68rem}
+.bub em{display:block;font-style:normal;font-weight:700;font-size:.72rem;color:#2E5E4E}
+.feed{max-height:280px;overflow:auto;font-size:.84rem}
+.feed div{padding:.45rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:.4rem}
+.feed span{color:var(--muted)}
+h2{font:400 1.5rem var(--serif);margin-bottom:.8rem}
+h3{font:600 .95rem var(--sans);margin-bottom:.6rem}
+/* day book */
+.dayctl{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.dayctl button{padding:.45rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:.84rem}
+.dayctl button.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:auto;position:relative}
+.gh{position:sticky;top:0;background:var(--panel);z-index:3;padding:.7rem .6rem;border-bottom:1px solid var(--line);font-weight:600;font-size:.88rem;display:flex;gap:.5rem;align-items:center}
+.gh .mono{width:28px;height:28px;font-size:.8rem}
+.col{position:relative;border-left:1px solid var(--line)}
+.hr{position:absolute;left:0;right:0;border-top:1px dashed var(--line);font-size:.7rem;color:var(--muted);padding-left:4px}
+.blk{position:absolute;left:5px;right:5px;border-radius:10px;padding:.35rem .5rem;font-size:.76rem;overflow:hidden;text-align:left;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel));transition:transform .15s}
+.blk:hover{transform:scale(1.02);z-index:2}
+.blk b{display:block;font-size:.8rem}
+.blk.done{opacity:.45}.blk.noshow,.blk.cancelled{opacity:.3;text-decoration:line-through}
+.blk .ic{position:absolute;right:5px;top:4px;font-size:.7rem}
+.nowline{position:absolute;left:0;right:0;border-top:2px solid var(--red);z-index:2}
+.nowline::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.list{display:grid;gap:.8rem}
+.req{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center}
+.req small{color:var(--muted)}
+.empty{padding:2rem;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:18px}
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(15,10,8,.5);backdrop-filter:blur(3px);z-index:50;display:none;place-items:center;padding:1rem}
+.scrim.open{display:grid}
+.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:var(--panel);border-radius:20px;border:1px solid var(--line);padding:1.3rem 1.4rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.mh{display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:1rem}
+.mh h2{margin:0}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:.4rem .8rem;font-size:.9rem;margin-bottom:1rem}
+.kv span:nth-child(odd){color:var(--muted)}
+.consult{background:var(--sub);border-radius:14px;padding:1rem;display:grid;grid-template-columns:140px 1fr;gap:1rem;margin-bottom:1rem}
+.consult img,.consult .noimg{width:140px;height:170px;object-fit:cover;border-radius:10px;background:var(--panel);display:grid;place-items:center;font-size:.78rem;color:var(--muted);text-align:center;padding:.5rem}
+.swatch{display:flex;align-items:center;gap:.5rem;font-weight:600}
+.swatch i{width:28px;height:28px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 20px;background:var(--ink);color:var(--bg);padding:.65rem 1.1rem;border-radius:999px;font-size:.88rem;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;translate:-50% 0}
+.samplebar{font-size:.78rem;color:var(--muted);text-align:center;padding:1.5rem}
+@media(max-width:1180px){.top .lbl{display:none}}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){main{padding:1rem}.kpis{grid-template-columns:1fr 1fr}.floor{grid-template-columns:1fr}.top{padding:.7rem 1rem}.tabs{order:5;width:100%;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:1;padding:.45rem .7rem}
+  .top{position:static;gap:.6rem}.kpis{gap:.5rem}.kpi{padding:.65rem .8rem}.kpi b{font-size:1.4rem}.kpi span{font-size:.74rem}
+  .req{grid-template-columns:1fr}.req .acts{justify-content:flex-start}.est button{padding:.4rem .6rem}.consult{grid-template-columns:1fr}.consult img,.consult .noimg{width:100%;height:220px}.kv{grid-template-columns:100px 1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="brand">AllyCats<small>Studio desk</small></span>
+  <div class="tabs" id="tabs"><button data-tab="floor" class="on">Live floor</button><button data-tab="book">Day book</button><button data-tab="req">Requests<span class="badge" id="reqBadge" hidden></span></button><button data-tab="msgs">Messages</button></div>
+  <span class="spacer"></span>
+  <span class="clock" id="clock"></span>
+  <label class="sw" title="Sends a WhatsApp automatically when the next client will wait 10+ minutes, and again if it shifts by 10+ minutes"><input type="checkbox" id="auto"><i></i><span class="lbl">Auto heads-ups</span></label>
+  <button class="ib" id="themeBtn" aria-label="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+  <a class="btn sm" href="index.html" target="_blank">Website</a>
+  <button class="ib" id="reset" aria-label="Reset demo" title="Reset demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+</div>
+<main id="main"></main>
+<p class="samplebar">Sample by ISO Agency. Demo data in this browser only. In the live version messages send through the WhatsApp Business API and staff sign in on their own devices.</p>
+<div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {esc,fmt}=AC;
+let TAB='floor',DAY=AC.clock().date;
+const COL={hair:'#B9741C',colour:'#8E1B1F',barber:'#2F6C8F',beauty:'#7E5A9B'};
+const colOf=b=>COL[AC.svc(b.services[0]).cat];
+let tt;function toast(m){$('#toast').textContent=m;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),2600)}
+function modal(h){$('#modal').innerHTML=h;$('#scrim').classList.add('open')}
+function closeModal(){$('#scrim').classList.remove('open')}
+$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim'||e.target.closest('[data-x]'))closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('#themeBtn').onclick=()=>AC.theme.apply(AC.theme.get()==='dark'?'light':'dark');
+$('#reset').onclick=()=>{if(confirm('Reset the demo day? Bookings made in this browser will be cleared.')){AC.reset();render();toast('Demo reset')}};
+$('#auto').checked=AC.S.auto;$('#auto').onchange=e=>{AC.S.auto=e.target.checked;AC.save();toast(AC.S.auto?'Auto heads-ups on':'Auto heads-ups off');autoTick()};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.tab;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()};
+const find=id=>AC.S.bookings.find(b=>b.id===id);
+
+/* ---------- render ---------- */
+function render(){const c=AC.clock();
+  $('#clock').innerHTML=`${fmt(c.min)}${c.sim?'<small>simulated day</small>':''}`;
+  const pend=AC.S.requests.filter(r=>r.status==='pending').length;$('#reqBadge').hidden=!pend;$('#reqBadge').textContent=pend;
+  ({floor:renderFloor,book:renderBook,req:renderReq,msgs:renderMsgs})[TAB]()}
+
+function kpis(){const c=AC.clock(),t=AC.S.bookings.filter(b=>b.date===c.date&&AC.active(b));
+  const inC=t.filter(b=>b.status==='inchair').length,left=t.filter(b=>['booked','arrived'].includes(b.status)).length;
+  let maxDelay=0;AC.STAFF.forEach(s=>{const p=AC.project(s.id);if(p.up[0])maxDelay=Math.max(maxDelay,p.up[0].delay)});
+  const sent=AC.S.outbox.length;
+  return `<div class="kpis"><div class="kpi"><b>${t.length}</b><span>appointments today</span></div><div class="kpi"><b>${inC}</b><span>in the chair now</span></div><div class="kpi"><b>${left}</b><span>still to come</span></div>
+    <div class="kpi"><b style="color:${maxDelay>=10?'var(--red)':'var(--green)'}">${maxDelay?maxDelay+' min':'On time'}</b><span>longest wait for a next client</span></div><div class="kpi"><b>${sent}</b><span>WhatsApp updates sent</span></div></div>`}
+
+function renderFloor(){
+  const cards=AC.STAFF.map(s=>{const p=AC.project(s.id),cur=p.cur,nx=p.up[0];
+    let tag=cur?(p.left<0?`<span class="tag over">Over by ${-p.left} min</span>`:`<span class="tag busy">With a client</span>`):`<span class="tag free">Free</span>`;
+    let chair='';
+    if(cur){const total=cur.estEnd-cur.startedAt,done=Math.min(1,(p.now-cur.startedAt)/total);
+      chair=`<div class="chair"><div class="who"><span><b>${esc(cur.name)}</b><div class="svc">${esc(AC.names(cur.services))}${cur.consult?` · <span class="sw8" style="background:${AC.shadeColor(cur.consult.level,cur.consult.tone)}"></span>colour chat`:''}</div></span><button class="btn sm" data-open="${cur.id}">Details</button></div>
+        <div class="left">${p.left>=0?p.left:'+'+(-p.left)}<small>${p.left>=0?'min left · done about '+fmt(cur.estEnd):'min over the estimate'}</small></div>
+        <div class="bar ${p.left<0?'over':''}"><i style="width:${Math.max(3,done*100)}%"></i></div>
+        <div class="est"><span>Finish in</span>${[15,30,45,60,90,120].map(m=>`<button data-est="${cur.id}" data-m="${m}">${m}</button>`).join('')}<button data-add="${cur.id}" data-m="-5" aria-label="5 minutes less">−5</button><button data-add="${cur.id}" data-m="5" aria-label="5 minutes more">+5</button></div>
+        <div class="acts" style="margin-top:.7rem"><button class="btn green sm" data-done="${cur.id}">Finished</button></div></div>`}
+    else chair=`<div class="chair" style="text-align:center;color:var(--muted);font-size:.88rem">Chair is free${nx?'':' · nothing else booked today'}</div>`;
+    let next='';
+    if(nx){const b=nx.b,need=AC.needsMsg(nx),n=b.notified;
+      const msgTxt=n?`Told ${n.kind==='ready'?'ready now':n.kind==='ontime'?'on time':'about '+fmt(n.proj)} at ${fmt(n.at)}${need?` · now ${nx.delay} min late, <b>update due</b>`:''}`:(need?'Not told yet · <b>heads-up due</b>':'No message needed yet');
+      const kind=need||(nx.delay>=5?'late':'ontime');
+      next=`<div class="next"><div class="lbl">Next in line</div>
+        <div class="row"><b>${esc(b.name)}</b><span class="delay ${nx.delay>=5?'late':'ok'}">${nx.delay>=5?nx.delay+' min late':'On time'}</span></div>
+        <div class="svc" style="font-size:.82rem;color:var(--muted)">${esc(AC.names(b.services))} · booked ${fmt(b.start)} · expected start <b style="color:var(--ink)">${fmt(nx.proj)}</b>${b.status==='arrived'?' · <b style="color:var(--green)">already here</b>':''}</div>
+        <div class="msgline ${need?'due':''}">${msgTxt}</div>
+        <div class="acts">${need?`<button class="btn red sm pulse" data-send="${b.id}" data-k="${kind}">${n?'Send update':'Send heads-up'}</button>`:`<button class="btn sm" data-send="${b.id}" data-k="${kind}">Send ETA</button>`}
+          ${!cur?`<button class="btn sm" data-send="${b.id}" data-k="ready">Ready now</button><button class="btn green sm" data-seat="${b.id}">Seat now</button>`:''}
+          ${b.status==='booked'?`<button class="btn sm" data-arrive="${b.id}">Checked in</button>`:''}<button class="btn sm" data-open="${b.id}">Details</button></div>
+        ${p.up.length>1?`<div class="later">${p.up.slice(1,3).map(x=>`<span>Then ${esc(AC.first(x.b.name))} · booked ${fmt(x.b.start)} → about ${fmt(x.proj)}${x.delay>=5?` (<b style="color:var(--red)">+${x.delay}</b>)`:''}</span>`).join('')}</div>`:''}</div>`}
+    return `<div class="card"><div class="st-head"><span class="mono">${s.first[0]}</span><span><b>${s.first}</b><small>${s.role}</small></span>${tag}</div>${chair}${next}</div>`}).join('');
+  $('#main').innerHTML=kpis()+`<div class="layout"><div><h2>Live floor</h2><div class="floor">${cards}</div></div>${side()}</div>`}
+
+function side(){const msgs=AC.S.outbox.slice(0,6).reverse();
+  return `<div class="side"><div class="card"><h3>What clients see on WhatsApp</h3><div class="phone"><div class="pb"><b>AllyCats Hair Studio</b> · outgoing</div><div class="chat" id="chat">${msgs.length?msgs.map(m=>`<div class="bub"><em>To ${esc(m.to)}${m.auto?' · auto':''}</em>${esc(m.text)}<small>${fmt(m.at)} ✓✓</small></div>`).join(''):'<div class="bub">No updates sent yet. Set a stylist’s “finish in” time and send a heads-up to see it here.</div>'}</div></div></div>
+    <div class="card"><h3>Activity</h3><div class="feed">${AC.S.log.slice(0,14).map(l=>`<div><span>${fmt(l.at)}</span>${esc(l.text)}</div>`).join('')||'<div><span></span>Quiet so far</div>'}</div></div></div>`}
+
+function renderBook(){const c=AC.clock(),hh=AC.dayHours(DAY);
+  const days=[];for(let i=0;i<7;i++)days.push(AC.ds(AC.addDays(new Date(),i)));
+  const ctl=`<div class="dayctl">${days.map(d=>`<button class="${d===DAY?'on':''}" data-day="${d}">${AC.prettyDate(d)}</button>`).join('')}</div>`;
+  if(!hh){$('#main').innerHTML=kpis()+`<h2>Day book</h2>`+ctl+`<div class="empty">Closed on Sundays.</div>`;return}
+  const PX=1.3,top=hh[0],H=(hh[1]-hh[0])*PX;
+  const hrs=[];for(let m=hh[0];m<=hh[1];m+=60)hrs.push(`<div class="hr" style="top:${(m-top)*PX}px">${fmt(m)}</div>`);
+  const cols=AC.STAFF.map(s=>{const bs=AC.S.bookings.filter(b=>b.staff===s.id&&b.date===DAY).sort((a,b)=>a.start-b.start);
+    return `<div><div class="gh"><span class="mono">${s.first[0]}</span>${s.first}</div><div class="col" style="height:${H}px">${hrs.join('')}${bs.map(b=>{const end=b.status==='inchair'?Math.max(b.estEnd,b.start+b.dur):b.start+b.dur;
+      return `<button class="blk ${b.status}" data-open="${b.id}" style="--c:${colOf(b)};top:${(b.start-top)*PX}px;height:${Math.max(26,(end-b.start)*PX-3)}px"><b>${esc(AC.first(b.name))} ${b.status==='inchair'?'· in chair':''}</b>${fmt(b.start)} · ${esc(AC.names(b.services))}<span class="ic">${b.consult?'🎨&#xFE0E;':''}${b.source==='whatsapp'?' WA':''}</span></button>`}).join('')}
+      ${DAY===c.date&&c.min>=hh[0]&&c.min<=hh[1]?`<div class="nowline" style="top:${(c.min-top)*PX}px"></div>`:''}</div></div>`}).join('');
+  $('#main').innerHTML=kpis()+`<h2>Day book</h2>`+ctl+`<div class="grid" style="grid-template-columns:repeat(${AC.STAFF.length},minmax(170px,1fr))">${cols}</div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:.7rem">🎨&#xFE0E; has a colour chat with shade and reference photo · WA booked through WhatsApp · tap any block for details</p>`}
+
+function renderReq(){const L=AC.S.requests.slice().sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1));
+  $('#main').innerHTML=kpis()+`<h2>Requests from WhatsApp</h2><p style="color:var(--muted);margin:-.4rem 0 1rem;font-size:.9rem">Clients who chose “Send it on WhatsApp instead”. Place them in the book with one tap, then send the confirmation.</p>`+
+  (L.length?`<div class="list">${L.map(r=>`<div class="card req"><div><b>${esc(r.name)}</b> <small>· ${esc(r.ref)} · ${AC.prettyPhone(r.phone)}</small>
+      <div style="font-size:.9rem;margin-top:.2rem">${esc(AC.names(r.services))}${r.pensioner?' · pensioner':''}</div>
+      <small>Asked for ${AC.prettyDate(r.date)} ${r.start!=null?'at '+fmt(r.start):''} with ${r.staff==='any'?'anyone':AC.staff(r.staff)?.first||'anyone'}${r.notes?' · '+esc(r.notes):''}</small>
+      ${r.consult?`<div style="margin-top:.4rem" class="swatch"><i style="background:${AC.shadeColor(r.consult.level,r.consult.tone)}"></i><small>Colour: level ${r.consult.level}, ${r.consult.tone}${r.consult.photo?' · photo in WhatsApp':''}</small></div>`:''}</div>
+      <div class="acts">${r.status==='pending'?`<button class="btn red sm" data-place="${r.id}">Place & confirm</button><a class="btn sm" target="_blank" rel="noopener" href="${AC.wa(r.phone,`Hi ${AC.first(r.name)}, it's AllyCats. Thanks for your booking request! That time is taken, could you do another time? Here's what we have open:`)}">Suggest another time</a>`:`<span class="tag free">Placed</span>`}</div></div>`).join('')}</div>`:`<div class="empty">No WhatsApp requests waiting.</div>`)}
+
+function renderMsgs(){$('#main').innerHTML=kpis()+`<h2>WhatsApp updates sent today</h2>`+(AC.S.outbox.length?`<div class="list">${AC.S.outbox.map(m=>`<div class="card"><small style="color:var(--muted)">${fmt(m.at)} · to ${esc(m.to)} (${AC.prettyPhone(m.phone)})${m.auto?' · sent automatically':''}</small><p style="margin-top:.3rem">${esc(m.text)}</p></div>`).join('')}</div>`:`<div class="empty">Nothing sent yet.</div>`)}
+
+/* ---------- details modal ---------- */
+function openDetails(id){const b=find(id);if(!b)return;const C=b.consult;const st=AC.staff(b.staff);
+  modal(`<div class="mh"><div><small style="color:var(--muted)">${esc(b.ref)} · ${b.source==='whatsapp'?'booked via WhatsApp':'booked online'}</small><h2>${esc(b.name)}</h2></div><button class="btn sm" data-x>Close</button></div>
+    <div class="kv"><span>Services</span><span>${esc(AC.names(b.services))}</span><span>With</span><span>${st.first}</span><span>When</span><span>${AC.prettyDate(b.date)}, ${fmt(b.start)} to ${fmt(b.start+b.dur)}</span><span>Status</span><span style="text-transform:capitalize">${b.status==='inchair'?'In the chair':b.status}</span>
+      <span>Phone</span><span>${AC.prettyPhone(b.phone)} · <a href="${AC.wa(b.phone,`Hi ${AC.first(b.name)}, it's AllyCats.`)}" target="_blank" rel="noopener">WhatsApp</a></span>${b.pensioner?'<span>Rate</span><span>Pensioner special</span>':''}${b.notes?`<span>Notes</span><span>${esc(b.notes)}</span>`:''}</div>
+    ${C?`<h3>Colour chat</h3><div class="consult">${C.photo?`<img src="${C.photo}" alt="Client reference photo">`:'<span class="noimg">No reference photo uploaded</span>'}
+      <div><div class="swatch"><i style="background:${AC.shadeColor(C.level,C.tone)}"></i>Level ${C.level} · ${AC.SHADES.levels.find(l=>l[0]==C.level)[1]}, ${C.tone}</div>
+      <div class="kv" style="grid-template-columns:110px 1fr;margin:.7rem 0 0;font-size:.85rem"><span>Hair now</span><span>${esc(C.current||'Not given')}</span><span>Avoid</span><span>${esc((C.avoid||[]).join(', ')||'Nothing noted')}</span><span>Last coloured</span><span>${esc(C.lastColour||'Not given')}</span>${C.notes?`<span>Notes</span><span>${esc(C.notes)}</span>`:''}</div></div></div>
+      <p style="font-size:.82rem;color:var(--muted);margin:-.4rem 0 1rem">Go through this with the client in the chair before mixing.</p>`:''}
+    <div class="acts">${b.status==='booked'?`<button class="btn sm" data-arrive="${b.id}">Checked in</button>`:''}${['booked','arrived'].includes(b.status)&&b.date===AC.clock().date?`<button class="btn green sm" data-seat="${b.id}">Seat now</button>`:''}
+      ${b.status==='inchair'?`<button class="btn green sm" data-done="${b.id}">Finished</button>`:''}${['booked','arrived'].includes(b.status)?`<button class="btn sm" data-noshow="${b.id}">No-show</button><button class="btn sm" data-cancel="${b.id}">Cancel</button>`:''}</div>`)}
+
+/* ---------- actions ---------- */
+function seat(b){const p=AC.project(b.staff);if(p.cur&&p.cur.id!==b.id){p.cur.status='done';}const c=AC.clock();b.status='inchair';b.startedAt=c.min;b.estEnd=c.min+b.dur;AC.log(`${AC.staff(b.staff).first} started with ${AC.first(b.name)}, estimate ${b.dur} min`)}
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-day]');if(!t)return;const d=t.dataset;const c=AC.clock();
+  if(d.day){DAY=d.day;render();return}
+  if(d.open){openDetails(d.open);return}
+  if(d.est){const b=find(d.est);b.estEnd=c.min+(+d.m);AC.log(`${AC.staff(b.staff).first}: about ${d.m} min left with ${AC.first(b.name)}`);AC.save();autoTick();render();toast(`Estimate set: done about ${fmt(b.estEnd)}`);return}
+  if(d.add){const b=find(d.add);b.estEnd=Math.max(c.min,b.estEnd+(+d.m));AC.save();autoTick();render();return}
+  if(d.done){const b=find(d.done);b.status='done';b.finishedAt=c.min;AC.log(`${AC.staff(b.staff).first} finished with ${AC.first(b.name)}`);AC.save();closeModal();render();toast('Marked finished. Next client is up.');return}
+  if(d.seat){const b=find(d.seat);seat(b);AC.save();closeModal();render();return}
+  if(d.arrive){const b=find(d.arrive);b.status='arrived';AC.log(`${AC.first(b.name)} checked in`);AC.save();closeModal();render();return}
+  if(d.noshow||d.cancel){const b=find(d.noshow||d.cancel);b.status=d.noshow?'noshow':'cancelled';AC.log(`${AC.first(b.name)} marked ${d.noshow?'no-show':'cancelled'}`);AC.save();closeModal();render();return}
+  if(d.send){const b=find(d.send);const p=AC.project(b.staff),row=p.up.find(x=>x.b.id===b.id)||{proj:b.start,delay:0};
+    const text=AC.send(b,d.k,row.proj,row.delay,false);render();toast('WhatsApp update sent');return}
+  if(d.place){const r=AC.S.requests.find(x=>x.id===d.place);let parts=r.parts,date=r.date;
+    const ok=parts&&AC.slots(r.services,r.staff,date).some(s=>s.t===r.start);
+    if(!ok){const near=l=>l.sort((a,b)=>Math.abs(a.t-(r.start??540))-Math.abs(b.t-(r.start??540)))[0];const s=near(AC.slots(r.services,r.staff,date))||near(AC.slots(r.services,'any',date));if(!s){toast('No space that day. Suggest another time.');return}parts=s.parts}
+    const made=AC.book({name:r.name,phone:r.phone,services:r.services,parts,date,pensioner:r.pensioner,notes:r.notes,consult:r.consult,source:'whatsapp'});
+    r.status='placed';AC.save();render();
+    const b=made[0];window.open(AC.wa(r.phone,`Hi ${AC.first(r.name)}, it's AllyCats. You're booked for ${AC.names(r.services)} on ${AC.prettyDate(date)} at ${fmt(b.start)} with ${AC.staff(b.staff).first}. Your ref is ${b.ref}. See you then!`),'_blank','noopener');
+    toast(ok?'Placed at the time they asked for':'Their time was taken, placed at the nearest opening');return}
+});
+
+/* ---------- automatic heads-ups (simulates WhatsApp Business API) ---------- */
+function autoTick(){if(!AC.S.auto)return;let n=0;
+  AC.STAFF.forEach(s=>{const p=AC.project(s.id);p.up.slice(0,2).forEach(row=>{if(row.proj-p.now>150)return;const k=AC.needsMsg(row);if(k){AC.send(row.b,k,row.proj,row.delay,true);n++}})});
+  if(n){render();toast(`${n} automatic WhatsApp ${n>1?'updates':'update'} sent`)}}
+
+render();setTimeout(autoTick,1500);
+setInterval(()=>{autoTick();render()},20000);
+AC.onChange(()=>{$('#auto').checked=AC.S.auto;render()});
+</script>
+</body>
+</html>
