@@ -5,7 +5,7 @@
 (function () {
   const AC = (window.AC = {});
   const LS = window.localStorage;
-  const KEY = 'allycats-demo-v3';
+  const KEY = 'allycats-demo-v5';
 
   AC.SALON = {
     name: 'AllyCats Barber & Hair Studio',
@@ -131,8 +131,22 @@
       'Chantel Fourie', 'Busi Zulu', 'Tanya Pillay', 'Palesa Molefe', 'Marlene Smit', 'Kgomotso Seleka', 'Ayanda Mthembu',
       'Fatima Essop', 'Liezl Venter', 'Naledi Tau', 'Grace Phiri', 'Sarah Jacobs', 'Dineo Maseko', 'Yolandi Kruger', 'Mpho Radebe'];
     let pi = 0;
-    const person = () => { const n = people[pi++ % people.length]; return { name: n, phone: '08255' + pad(10 + (pi % 89)) + pad(pi % 100) + Math.floor(r() * 10) }; };
-    const consult = (lvl, tone, note) => ({ current: 'Natural medium brown (level 4)', level: lvl, tone, avoid: ['Too light', 'Brassy / orange'], photo: null, notes: note, lastColour: 'More than 6 months ago', patch: 'Yes, done before' });
+    // Never put the same client in two chairs at once: skip any name already booked near this time on this day.
+    const busyNames = {};
+    const person = (date, t, d) => {
+      const taken = busyNames[date] || (busyNames[date] = {});
+      let n = people[pi % people.length];
+      for (let k = 0; k < people.length; k++) {
+        n = people[(pi + k) % people.length];
+        if (!(taken[n] || []).some(([a, b]) => t < b + 30 && t + d + 30 > a)) { pi += k; break; }
+      }
+      pi++;
+      (taken[n] || (taken[n] = [])).push([t, t + d]);
+      const idx = people.indexOf(n);
+      return { name: n, phone: '08255' + pad(10 + (idx * 7 % 89)) + pad(idx * 13 % 100) + (idx % 10) };
+    };
+    // Demo reference photos are the salon's own work, so the colour chat shows what a real upload looks like.
+    const consult = (lvl, tone, note, photo) => ({ current: 'Natural medium brown (level 4)', level: lvl, tone, avoid: ['Too light', 'Brassy / orange'], photo, notes: note, lastColour: 'More than 6 months ago', patch: 'Yes, done before' });
     const plan = {
       alicia: ['cut', 'colour', 'pens', 'cut', 'blow', 'barber', 'cut'],
       azaria: ['highlights', 'colour', 'cut'],
@@ -150,9 +164,9 @@
         let sid = seq[i % seq.length];
         if (i >= seq.length && AC.svc(sid).dur > 120) sid = 'cut';
         const d = AC.svc(sid).dur; if (t + d > h[1]) break;
-        const p = person();
+        const p = person(today, t, d);
         const b = { id: 'b' + S.nextRef, ref: 'AC-' + S.nextRef++, name: p.name, phone: p.phone, services: [sid], staff: st.id, date: today, start: t, dur: d, status: 'booked', source: r() < 0.25 ? 'whatsapp' : 'online', pensioner: sid === 'pens', notes: '', consult: null, notified: null, created: Date.now() };
-        if (AC.svc(sid).consult) b.consult = consult(sid === 'highlights' ? 6 : 5, sid === 'highlights' ? 'ash' : 'natural', sid === 'highlights' ? 'Soft ash brown with fine highlights. Wants it to grow out gently.' : 'Cover greys, keep it close to her natural shade.');
+        if (AC.svc(sid).consult) b.consult = consult(sid === 'highlights' ? 6 : 5, sid === 'highlights' ? 'ash' : 'natural', sid === 'highlights' ? 'Soft ash brown with fine highlights. Wants it to grow out gently.' : 'Cover greys, keep it close to her natural shade.', sid === 'highlights' ? 'img/dffdghg.jpg' : 'img/web5-1.jpg');
         if (t + d <= now) b.status = 'done';
         else if (t <= now) { b.status = 'inchair'; b.startedAt = t; b.estEnd = t + d + (late[st.id] || 0); }
         S.bookings.push(b);
@@ -168,7 +182,7 @@
       for (const st of AC.STAFF) {
         let t = hh[0];
         while (t < hh[1] - 30) {
-          if (r() < 0.32) { const sid = st.skills[Math.floor(r() * st.skills.length)], d = AC.svc(sid).dur; if (t + d > hh[1]) break; const p = person();
+          if (r() < 0.32) { const sid = st.skills[Math.floor(r() * st.skills.length)], d = AC.svc(sid).dur; if (t + d > hh[1]) break; const p = person(date, t, d);
             S.bookings.push({ id: 'b' + S.nextRef, ref: 'AC-' + S.nextRef++, name: p.name, phone: p.phone, services: [sid], staff: st.id, date, start: t, dur: d, status: 'booked', source: 'online', pensioner: sid === 'pens', notes: '', consult: null, notified: null, created: Date.now() });
             t += d; } else t += 30;
         }
