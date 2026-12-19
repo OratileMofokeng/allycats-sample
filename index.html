@@ -264,7 +264,13 @@ section{position:relative;z-index:2;padding:clamp(5rem,11vw,9rem) 0}
 .fridge .polaroid.lift{box-shadow:0 30px 50px -18px rgba(40,20,10,.6);z-index:20}
 .magnet{position:absolute;top:-7px;left:50%;translate:-50% 0;width:16px;height:16px;border-radius:50%;box-shadow:0 3px 5px rgba(0,0,0,.3),inset -2px -2px 4px rgba(0,0,0,.25),inset 2px 2px 3px rgba(255,255,255,.4)}
 .fridge-note{position:absolute;left:1.4rem;bottom:1.2rem;font-size:.8rem;color:var(--muted)}
-@media(max-width:700px){.fridge{height:auto;display:flex;gap:1rem;overflow-x:auto;padding:2rem 1rem;scroll-snap-type:x mandatory}.fridge::before{display:none}.fridge .polaroid{position:relative;flex:none;width:min(60vw,240px);left:auto!important;top:auto!important;scroll-snap-align:center;cursor:pointer}.fridge-note{display:none}}
+@media(max-width:700px){.fridge{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem .9rem;padding:1.8rem .9rem 1.4rem;overflow:visible;touch-action:auto}
+  .fridge .polaroid{position:relative;width:auto;left:auto!important;top:auto!important;padding:7px 7px 26px;cursor:pointer;touch-action:auto;rotate:var(--r,0deg)!important}
+  .fridge .polaroid:nth-child(4n+2){--r:-2.5deg}.fridge .polaroid:nth-child(4n+3){--r:2deg}.fridge .polaroid:nth-child(4n+4){--r:-1.5deg}.fridge .polaroid:nth-child(4n+5){--r:2.5deg}
+  .fridge .polaroid figcaption{font-size:.82rem;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fridge .magnet{width:13px;height:13px;top:-6px}.fridge-note{display:none}
+  .drag-hint{display:none}}
+@media(min-width:701px){.tap-hint{display:none}}
 
 /* reviews band */
 .love{display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:2rem 2.2rem}
@@ -572,7 +578,7 @@ footer{position:relative;z-index:2;padding:5rem 0 6rem;border-top:1px solid var(
 <!-- GALLERY -->
 <section id="gallery" style="padding-top:2rem">
   <div class="wrap">
-    <div class="head"><div><p class="eyebrow">Explore the world of AllyCats</p><h2 class="split" style="margin-top:.8rem">Fresh out <span class="pword" style="--img:url('img/web-new3.jpg')">the chair</span>.</h2></div><p class="lead" style="max-width:34ch">Drag the photos around. Tap one to look closer.</p></div>
+    <div class="head"><div><p class="eyebrow">Explore the world of AllyCats</p><h2 class="split" style="margin-top:.8rem">Fresh out <span class="pword" style="--img:url('img/web-new3.jpg')">the chair</span>.</h2></div><p class="lead" style="max-width:34ch"><span class="drag-hint">Drag the photos around. </span>Tap one to look closer<span class="tap-hint">, then swipe through them all</span>.</p></div>
     <div class="fridge" id="fridge"><span class="fridge-note">Drag to move · tap to open</span></div>
   </div>
 </section>
@@ -774,7 +780,7 @@ $('#lbIn').onclick=()=>zoom(1.3);$('#lbOut').onclick=()=>zoom(1/1.3);
 $('#lb').addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12)},{passive:false});
 $('#lbImg').addEventListener('dblclick',()=>{sc=sc>1?1:2.2;tx=ty=0;lbApply()});
 (function(){const pts=new Map();let st=null;const im=$('#lbImg');
-  im.addEventListener('pointerdown',e=>{im.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});st={sc,tx,ty,pts:new Map(pts),t:Date.now()}});
+  im.addEventListener('pointerdown',e=>{e.preventDefault();try{im.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});st={sc,tx,ty,pts:new Map(pts),t:Date.now()}});
   im.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=[...pts.values()],b=[...st.pts.values()];
     if(a.length===2&&b.length===2){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),d0=Math.hypot(b[0].x-b[1].x,b[0].y-b[1].y);sc=Math.min(4,Math.max(1,st.sc*d/d0));lbApply()}
     else if(a.length===1&&b.length===1){const dx=a[0].x-b[0].x,dy=a[0].y-b[0].y;if(sc>1){tx=st.tx+dx;ty=st.ty+dy;lbApply()}}});
@@ -936,7 +942,8 @@ function initMotion(){
     gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#services',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}})}});
   // reveals: movement only, never hidden content
   $$('.count,.member,.vcard,.board,.studio,.room-panel,.love').forEach(el=>gsap.from(el,{y:40,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 95%'}}));
-  $$('.fridge .polaroid').forEach((el,i)=>gsap.from(el,{y:-60,rotate:'+=12',duration:1,ease:'back.out(1.6)',delay:i*.06,scrollTrigger:{trigger:'#fridge',start:'top 85%'}}));
+  if(matchMedia('(min-width:701px)').matches)$$('.fridge .polaroid').forEach((el,i)=>gsap.from(el,{y:-60,rotate:'+=12',duration:1,ease:'back.out(1.6)',delay:i*.06,scrollTrigger:{trigger:'#fridge',start:'top 85%'}}));
+  else $$('.fridge .polaroid').forEach((el,i)=>gsap.from(el,{y:30,opacity:0,duration:.7,ease:'power2.out',delay:(i%2)*.08,clearProps:'transform,opacity',scrollTrigger:{trigger:el,start:'top 92%'}}));
   gsap.from('#colourWord',{letterSpacing:'.1em',duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'#colourWord',start:'top 90%'}});
   addEventListener('load',()=>ScrollTrigger.refresh());
 }
